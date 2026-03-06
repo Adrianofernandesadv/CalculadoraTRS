@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="Calculadora TRS para imóveis territoriais, residenciais e não residenciais." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Calculadora TRS</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(17, 24, 39, 0.88);
+      --card-2: rgba(31, 41, 55, 0.7);
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --accent: #cbd5e1;
+      --line: rgba(255,255,255,0.10);
+      --success: #86efac;
+      --danger: #fda4af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(5, 10, 26, 0.88), rgba(5, 10, 26, 0.96)),
+        url('bg.jpg') center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    .hero {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.72);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    .hero img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: .3px;
+    }
+    .sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.22);
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    select, input {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e5e7eb, #94a3b8);
+      color: #111827;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .result {
+      background: var(--card-2);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+    .kpi {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: .92rem; line-height: 1.5; }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .ok { color: var(--success); }
+    .warn { color: var(--danger); }
+    .footer {
+      margin-top: 18px;
+      font-size: .84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.35rem; }
+      .kpi { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="IMG0001.jpeg" alt="" />
+      <div>
+        <h1>Calculadora da Taxa de Resíduos Sólidos Belém/PA</h1>
+        <div class="sub">App desenvolvido pelo escritório Fernandes Advogados Associados OAB/PA 22.271.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <label for="tipo">Tipo do imóvel</label>
+        <select id="tipo">
+          <option value="territorial">Territorial</option>
+          <option value="residencial">Predial Residencial</option>
+          <option value="nao_residencial">Predial Não Residencial</option>
+        </select>
+
+        <label for="area">Área do imóvel (m²)</label>
+        <input id="area" inputmode="decimal" placeholder="Ex.: 442,40" />
+
+        <button id="calcular">Calcular TRS</button>
+
+        <div class="result" style="margin-top:16px;">
+          <div class="pill" id="faixaPill">Aguardando cálculo</div>
+          <div class="muted">Valor anual</div>
+          <div class="kpi" id="anual">R$ 0,00</div>
+          <div class="muted">Valor mensal de referência</div>
+          <div class="kpi" id="mensal" style="font-size:1.3rem; margin-top:6px;">R$ 0,00</div>
+          <div class="small muted" id="obs">Informe a área do imóvel para enquadramento automático.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pill">Tabela aplicada</div>
+        <div class="small muted">O app usa as faixas-base, residencial, não residencial e territorial, contidas na Lei Ordinária nº 8.623, DE 28 DE DEZEMBRO DE 2007 da prefeitura de Belém, a atualização monetária anual por índice oficial pode ser analisada depois.</div>
+        <table id="tabela"></table>
+      </div>
+    </section>
+
+    <div class="footer">Whatsapp (91) 981728429 / Instagram: @adv.adrianofernandes .</div>
+  </div>
+
+  <script>
+    const tabelas = {
+      territorial: [
+        { min: 0.01, max: 200.00, mensal: 3.10, anual: 37.17, faixa: '0,01 a 200,00 m²' },
+        { min: 200.01, max: 300.00, mensal: 9.28, anual: 111.38, faixa: '200,01 a 300,00 m²' },
+        { min: 300.01, max: 400.00, mensal: 18.55, anual: 222.64, faixa: '300,01 a 400,00 m²' },
+        { min: 400.01, max: 600.00, mensal: 30.92, anual: 371.06, faixa: '400,01 a 600,00 m²' },
+        { min: 600.01, max: 1000.00, mensal: 61.85, anual: 742.26, faixa: '600,01 a 1.000,00 m²' }
+      ],
+      residencial: [
+        { min: 0.01, max: 40.00, mensal: 3.10, anual: 37.17, faixa: '0,01 a 40,00 m²' },
+        { min: 40.01, max: 70.00, mensal: 6.18, anual: 74.21, faixa: '40,01 a 70,00 m²' },
+        { min: 70.01, max: 100.00, mensal: 9.28, anual: 111.38, faixa: '70,01 a 100,00 m²' },
+        { min: 100.01, max: 200.00, mensal: 18.55, anual: 222.64, faixa: '100,01 a 200,00 m²' },
+        { min: 200.01, max: 300.00, mensal: 30.92, anual: 371.06, faixa: '200,01 a 300,00 m²' },
+        { min: 300.01, max: 500.00, mensal: 43.30, anual: 519.62, faixa: '300,01 a 500,00 m²' },
+        { min: 500.01, max: 700.00, mensal: 61.85, anual: 742.26, faixa: '500,01 a 700,00 m²' },
+        { min: 700.01, max: 1000.00, mensal: 80.41, anual: 964.89, faixa: '700,01 a 1.000,00 m²' },
+        { min: 1000.01, max: Infinity, mensal: 9.28, anual: 111.38, faixa: 'Acima de 1.000 m²: por 100 m² ou fração excedente', extra: true }
+      ],
+      nao_residencial: [
+        { min: 0.01, max: 30.00, mensal: 9.28, anual: 111.38, faixa: '0,01 a 30,00 m²' },
+        { min: 30.01, max: 50.00, mensal: 18.55, anual: 222.64, faixa: '30,01 a 50,00 m²' },
+        { min: 50.01, max: 100.00, mensal: 24.74, anual: 296.85, faixa: '50,01 a 100,00 m²' },
+        { min: 100.01, max: 200.00, mensal: 30.92, anual: 371.06, faixa: '100,01 a 200,00 m²' },
+        { min: 200.01, max: 300.00, mensal: 37.11, anual: 445.27, faixa: '200,01 a 300,00 m²' },
+        { min: 300.01, max: 500.00, mensal: 49.49, anual: 593.83, faixa: '300,01 a 500,00 m²' },
+        { min: 500.01, max: 700.00, mensal: 61.85, anual: 742.26, faixa: '500,01 a 700,00 m²' },
+        { min: 700.01, max: 1000.00, mensal: 86.59, anual: 1039.10, faixa: '700,01 a 1.000,00 m²' },
+        { min: 1000.01, max: Infinity, mensal: 12.37, anual: 148.44, faixa: 'Acima de 1.000 m²: por 100 m² ou fração excedente', extra: true }
+      ]
+    };
+
+    const tipo = document.getElementById('tipo');
+    const area = document.getElementById('area');
+    const anual = document.getElementById('anual');
+    const mensal = document.getElementById('mensal');
+    const obs = document.getElementById('obs');
+    const faixaPill = document.getElementById('faixaPill');
+    const tabela = document.getElementById('tabela');
+
+    function moeda(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function parseBR(value) {
+      if (!value) return NaN;
+      return Number(String(value).replace(/\./g, '').replace(',', '.').trim());
+    }
+
+    function renderTabela() {
+      const rows = tabelas[tipo.value];
+      tabela.innerHTML = `
+        <thead>
+          <tr><th>Faixa</th><th>Mensal</th><th>Anual</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `<tr><td>${r.faixa}</td><td>${moeda(r.mensal)}</td><td>${moeda(r.anual)}</td></tr>`).join('')}
+        </tbody>
+      `;
+    }
+
+    function calcular() {
+      const valorArea = parseBR(area.value);
+      if (!(valorArea > 0)) {
+        faixaPill.textContent = 'Área inválida';
+        anual.textContent = 'R$ 0,00';
+        mensal.textContent = 'R$ 0,00';
+        obs.textContent = 'Digite uma metragem válida, com ou sem vírgula decimal.';
+        return;
+      }
+
+      const rows = tabelas[tipo.value];
+
+      if (tipo.value === 'territorial') {
+        const row = rows.find(r => valorArea >= r.min && valorArea <= r.max);
+        if (!row) {
+          faixaPill.textContent = 'Fora da tabela-base';
+          anual.textContent = '-';
+          mensal.textContent = '-';
+          obs.textContent = 'A tabela territorial cadastrada neste app vai até 1.000 m².';
+          return;
+        }
+        faixaPill.textContent = row.faixa;
+        anual.textContent = moeda(row.anual);
+        mensal.textContent = moeda(row.mensal);
+        obs.textContent = `Imóvel territorial com ${valorArea.toLocaleString('pt-BR')} m² enquadrado automaticamente na faixa correspondente.`;
+        return;
+      }
+
+      const extraRow = rows.find(r => r.extra);
+      const regularRows = rows.filter(r => !r.extra);
+      let row = regularRows.find(r => valorArea >= r.min && valorArea <= r.max);
+
+      if (row) {
+        faixaPill.textContent = row.faixa;
+        anual.textContent = moeda(row.anual);
+        mensal.textContent = moeda(row.mensal);
+        obs.textContent = `Área enquadrada em faixa fixa da tabela ${tipo.value === 'residencial' ? 'residencial' : 'não residencial'}.`;
+        return;
+      }
+
+      if (valorArea > 1000 && extraRow) {
+        const excedente = valorArea - 1000;
+        const fracoes = Math.ceil(excedente / 100);
+        const ultimaFaixa = regularRows[regularRows.length - 1];
+        const mensalTotal = ultimaFaixa.mensal + fracoes * extraRow.mensal;
+        const anualTotal = ultimaFaixa.anual + fracoes * extraRow.anual;
+        faixaPill.textContent = extraRow.faixa;
+        anual.textContent = moeda(anualTotal);
+        mensal.textContent = moeda(mensalTotal);
+        obs.textContent = `Cálculo acima de 1.000 m²: última faixa fixa + ${fracoes} fração(ões) de 100 m² ou fração excedente.`;
+        return;
+      }
+
+      faixaPill.textContent = 'Não enquadrado';
+      anual.textContent = '-';
+      mensal.textContent = '-';
+      obs.textContent = 'Não foi possível enquadrar a área informada.';
+    }
+
+    tipo.addEventListener('change', () => { renderTabela(); calcular(); });
+    document.getElementById('calcular').addEventListener('click', calcular);
+    area.addEventListener('keydown', e => { if (e.key === 'Enter') calcular(); });
+
+    renderTabela();
+    calcular();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
